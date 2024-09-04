@@ -1,0 +1,29 @@
+<ion-content>
+  <app-header-auth></app-header-auth>
+  <p class="title">
+    {{title}}
+  </p>
+  <form [formGroup]="loginForm">
+    <div class="container-form">
+      <mat-form-field floatLabel="always">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="username" type="email">
+      </mat-form-field>
+
+      <mat-form-field floatLabel="always">
+        <mat-label>Contraseña</mat-label>
+        <input formControlName="password" matInput [type]="hide ? 'password' : 'text'">
+        <button mat-icon-button matSuffix (click)="togglePasswordVisibility()">
+          <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+      </mat-form-field><br>
+
+      <ion-button (click)="login()" class="btn-login" expand="block" color="primary" shape="round">
+        {{title}}
+      </ion-button>
+      <ion-button routerLink="/auth/selectCountry" class="btn-login" expand="block" fill="clear" shape="round">
+        Crear cuenta
+      </ion-button>
+    </div>
+  </form>
+</ion-content>

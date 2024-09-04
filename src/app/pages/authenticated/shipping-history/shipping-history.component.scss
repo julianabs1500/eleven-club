@@ -1,0 +1,18 @@
+.confirmed{
+  text-align: center;
+  color: black;
+  font-weight: bold;
+}
+.noConfirmed{
+  text-align: center;
+  color: red;
+  font-weight: bold;
+}
+.card-success {
+  --background: #d4edda; /* Fondo verde claro para éxito */
+  --color: #428cff; /* Texto verde oscuro */
+  border: 1px solid #c3e6cb; /* Borde verde */
+}
+ion-card-title{
+  text-align: center;
+}

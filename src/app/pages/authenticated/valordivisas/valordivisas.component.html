@@ -1,0 +1,44 @@
+<ion-content>
+  <app-header-login />
+  <p class="title">Bienvenido a Eleven Clubi</p>
+
+  <div class="recuadro">
+    <div class="text1">
+       <p>Cambios de</p>
+       <p>dolares a</p>
+       <p>Bolivares</p>
+    </div>
+    <div class="recuadro-action">
+      <p>1$ = {{exchangeRate}} BS</p>
+      <ion-button [routerLink]="['/authenticated/cambiodolares']"  color="success" class="move-left">
+        Enviar
+      </ion-button>
+    </div>
+  </div>
+  <div class="recuadro">
+    <div class="text2">
+       <p>Prestame 10% </p>
+    </div>
+    <div class="recuadro-action">
+      <ion-button color="success" [routerLink]="['/authenticated/prestame']" class="move-left">
+        Enviar
+      </ion-button>
+    </div>
+  </div>
+
+  <div class="recuadro">
+    <div class="text2">
+       <p>Cambio de </p>
+       <p>dolares</p>
+    </div>
+    <div class="recuadro-action">
+      <ion-button [routerLink]="['/authenticated/cambiodolares']" color="success" class="white-text move-left">
+        Enviar
+      </ion-button>
+    </div>
+  </div>
+  <img class="grupo-wsp" src="../../../../assets/img/imagenGrupoWsp.png" alt="">
+  <div class="redes">
+
+  </div>
+</ion-content>

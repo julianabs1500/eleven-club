@@ -1,0 +1,43 @@
+<ion-content>
+  <app-header-login></app-header-login>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Solicita tu préstamo</ion-card-title>
+      <ion-card-subtitle>Interés 10%</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form [formGroup]="loadForm">
+        <div class="container-form">
+          <mat-form-field floatLabel="always">
+            <mat-label>Cantidad en dólares</mat-label>
+            <input matInput formControlName="in" type="number" [value]="loadForm.get('in')?.value | thousandSeparator" (input)="onInputChange($event)">
+          </mat-form-field>
+          <br>
+
+          <mat-form-field floatLabel="always">
+            <mat-label>Cantidad a pagar</mat-label>
+            <input matInput formControlName="out" type="text" [disabled]="true">
+          </mat-form-field>
+          <br>
+          <mat-form-field floatLabel="always">
+            <mat-label>Fecha de solicitud</mat-label>
+            <input matInput formControlName="applicationDate" type="text" [disabled]="true">
+          </mat-form-field>
+          <br>
+          <mat-form-field floatLabel="always">
+            <mat-label>Fecha a pagar</mat-label>
+            <input matInput formControlName="paymentDate" type="text" [disabled]="true">
+          </mat-form-field>
+
+          <br>
+
+          <ion-button class="btn-login" color="primary" shape="round" (click)="requestLoad()">
+            Solicitar
+          </ion-button>
+        </div>
+      </form>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

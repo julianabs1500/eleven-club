@@ -1,0 +1,26 @@
+<ion-content>
+  <app-header-auth></app-header-auth>
+  <div class="padre">
+    <div class="hijo">
+      <ion-list>
+        <ion-item>
+          <ion-select
+            label="Selecciona tu país"
+            interface="action-sheet"
+            cancelText="Cancelar"
+            mode="ios"
+            class="title"
+            justify="space-between"
+            label-placement="start"
+            (ionChange)="selectCountry($event.detail.value)"
+            (ionCancel)="cancelSelection()"
+          >
+            <ion-select-option *ngFor="let pais of paises" [value]="pais">
+              {{ pais }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </div>
+  </div>
+</ion-content>

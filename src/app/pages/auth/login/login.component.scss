@@ -1,0 +1,79 @@
+.inicio{
+    margin-top: 15vh!important;
+}
+
+.example-container mat-form-field + mat-form-field {
+    margin-left: 8px;
+  }
+  
+  .example-right-align {
+    text-align: right;
+  }
+  
+  input.example-right-align::-webkit-outer-spin-button,
+  input.example-right-align::-webkit-inner-spin-button {
+    display: none;
+  }
+  mat-form-field{
+    background-color: transparent;
+  }
+
+  /* Aplicar fondo transparente a todos los campos de entrada */
+input {
+  background-color: transparent;
+}
+
+/* Estilos adicionales */
+.inicio {
+  margin-top: 15vh !important;
+}
+
+.example-container mat-form-field + mat-form-field {
+  margin-left: 8px;
+}
+
+.example-right-align {
+  text-align: right;
+}
+
+input.example-right-align::-webkit-outer-spin-button,
+input.example-right-align::-webkit-inner-spin-button {
+  display: none;
+}
+
+::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: transparent !important;
+}
+
+
+::ng-deep .mat-form-field-placeholder {
+  color: #5a0000; /* Cambia el color del placeholder según tu preferencia */
+  font-size: 14px; /* Ajusta el tamaño del texto del placeholder */
+}
+
+
+
+/* Ajustes para el texto del input */
+::ng-deep .mat-input-element {
+  color: #333; /* Cambia el color del texto del input según tu preferencia */
+}
+
+/* CSS para centrar el formulario y ajustar el ancho de los campos de entrada */
+.container-form {
+  max-width: 80vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: auto; /* Centrar horizontalmente */
+  height: 70vh; /* Centrar verticalmente */
+}
+
+::ng-deep .mat-mdc-text-field-wrapper{
+
+  min-width: 70vw;
+}
+.btn-login{
+  width: 80%;
+}
+

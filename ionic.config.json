@@ -1,0 +1,7 @@
+{
+  "name": "eleven11",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

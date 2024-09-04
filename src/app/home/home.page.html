@@ -1,0 +1,58 @@
+<ion-content>
+  <div class="header-home" >
+    <img class="logo" src="../../assets/img/logo.png"/>
+    <div (click)="llamarNumero()" class="img-logo-container">
+      <img class="icon" src="../../assets/img/telefono.png" alt="">
+      +14705406762
+    </div>
+    <div (click)="enviarCorreo()" class="img-logo-container" style="margin-left: 3vw;">
+      <img class="icon" src="../../assets/img/correo-electronico-vacio.png" alt="">
+     {{email}}
+    </div>
+  </div>
+  <div class="botones-login">
+    <ion-button (click)="direccionar('auth/login')" class="auth-btn"  expand="block" color="primary" shape="round">
+      Iniciar Sesion
+    </ion-button>
+    <ion-button (click)="direccionar('auth/selectCountry')"  class="auth-btn" expand="block" color="primary" shape="round">
+      Registrarse
+    </ion-button>
+  </div>
+  <div>
+    <img src="../../assets/img/imagenInicio.png" alt="">
+  </div>
+  <div>
+    <p class="title">
+      Eleven Clubi
+    </p>
+    <p class="descripcion">
+      Somos una plataforma diseñada para brindarle a nuestro miembro exclusivos diversos servicios para que nunca estés en apuros.
+    </p>
+  </div>
+  <div class="contenido-home">
+    <img src="../../assets/img/imagenCelular1.png" alt="">
+    <p class="descripcion">
+      Eleven clubi es una plataforma en la cual se puede realizar préstamos y adelantos de nómina que va desde 10.000 pesos hasta 100.000 pesos con una tasa de interés del 10% porciento al mes. Adicional conoce nuestros servicios de envíos nacionales e internacionales.
+    </p>
+    <p class="title">
+      Prestamos
+    </p>
+    <img src="../../assets/img/imagenCelular1.png" alt="">
+    <p class="descripcion">
+      Sabes que puedes contar con nosotros si necesitas un préstamo o adelantar tu nomina.
+    </p>
+    <p class="title">Envíos a Venezuela</p>
+    <img src="../../assets/img/imagensofa.png" alt="">
+    <p class="descripcion"> También puedes enviar tus remesas a Venezuela sin pagar ninguna comisión por envió. </p>
+    <img src="../../assets/img/logos-aliados.png" alt="">
+    <p class="title">
+      EN ELEVEN CLUB PROMETEMOS
+    </p>
+    <p class="descripcion">
+      Experiencia sencilla y 100% digital Evitarte papeleos y requisitos Ofrecerte más dinero a través del tiempo Acompañarte en el proceso Iniciar vida crediticia
+    </p>
+    <img style="margin-bottom: 75px;" src="../../assets/img/Aliadoss.png" alt="">
+  </div>
+
+
+</ion-content>

@@ -1,0 +1,9 @@
+<ion-header>
+  <div class="header">
+    <img (click)="goHome()" src="../../../assets/img/logo.png" alt="">
+    <div *ngIf="name" class="title">{{name}} </div>
+    <ion-avatar>
+      <img (click)="openMenu()" alt="Silhouette of a person's head" src='{{img}}' />
+    </ion-avatar>
+  </div>
+</ion-header>

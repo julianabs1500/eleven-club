@@ -1,0 +1,34 @@
+<ion-content>
+  <app-header-login></app-header-login>
+  <p class="title">Historial de préstamos</p>
+  <ion-card *ngFor="let prestamo of prestamos"
+            [ngClass]="{
+              'card-success': prestamo.confirmed === LoanStatus.Paid,
+              'card-default': prestamo.confirmed !== LoanStatus.Paid
+            }">
+    <ion-card-header>
+      <ion-card-title *ngIf="prestamo.confirmed === LoanStatus.NotConfirmed; else enviado">
+        Comprobante de solicitud de préstamo
+      </ion-card-title>
+      <ng-template #enviado>
+        <ion-card-title>Comprobante de préstamo</ion-card-title>
+      </ng-template>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-card-subtitle>Estado: {{prestamo.confirmed}}</ion-card-subtitle>
+      <ion-card-subtitle>Fecha Solicitud: {{prestamo.date}}</ion-card-subtitle>
+      <ion-card-subtitle>Hora Solicitud: {{prestamo.time}}</ion-card-subtitle>
+      <ion-card-subtitle>Cantidad préstamo: ${{prestamo.in}}</ion-card-subtitle>
+      <ion-card-subtitle>Cantidad a pagar: ${{prestamo.out}}</ion-card-subtitle>
+      <ion-card-subtitle>Fecha solicitud: {{prestamo.applicationDate}}</ion-card-subtitle>
+      <ion-card-subtitle>Fecha a pagar: {{prestamo.paymentDate}}</ion-card-subtitle>
+      <br>
+      <ion-button *ngIf="prestamo.confirmed === LoanStatus.PendingPayment"
+      expand="block"
+      shape="round">
+      Pagar
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

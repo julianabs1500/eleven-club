@@ -1,0 +1,71 @@
+<ion-content>
+  <app-header-auth/>
+  <p class="title">
+    {{title}}
+  </p>
+
+  <form [formGroup]="loginForm">
+    <div class="container-form">
+      <ion-button class="foto-btn" expand="block" (click)="fileInput.click()">
+        Agregar foto <img slot="end" src="../../../../assets/img/camara.png"/>
+      </ion-button>
+      <input type="file" #fileInput style="display: none;" accept="image/*" (change)="onFileSelected($event)"><br>
+
+      <mat-form-field floatLabel="always">
+        <mat-label>Usuario</mat-label>
+        <input matInput formControlName="username">
+      </mat-form-field>
+
+      <mat-form-field floatLabel="always">
+        <mat-label>Nombre completo</mat-label>
+        <input matInput formControlName="fullName">
+      </mat-form-field>
+
+      <mat-form-field floatLabel="always">
+        <mat-label>Cedula</mat-label>
+        <input matInput formControlName="idNumber">
+      </mat-form-field>
+
+      <mat-form-field floatLabel="always">
+        <mat-label>Celular</mat-label>
+        <input matInput formControlName="phone">
+      </mat-form-field>
+
+      <mat-form-field floatLabel="always">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email">
+      </mat-form-field>
+
+      <div class="estado-laboral-togle">
+        <ion-toggle labelPlacement="start">Empleado</ion-toggle>
+        <ion-toggle labelPlacement="start">Independiente</ion-toggle>
+        <ion-toggle labelPlacement="start">Desempleado</ion-toggle><br />
+      </div>
+
+      <mat-form-field floatLabel="always">
+        <mat-label>Donde trabaja</mat-label>
+        <input matInput formControlName="workplace">
+      </mat-form-field>
+
+      <mat-form-field floatLabel="always">
+        <mat-label>¿Quien lo recomienda?</mat-label>
+        <input matInput formControlName="recommender">
+      </mat-form-field>
+
+      <mat-form-field floatLabel="always">
+        <mat-label>Contraseña</mat-label>
+        <input formControlName="password" matInput [type]="hide ? 'password' : 'text'">
+        <button mat-icon-button matSuffix (click)="togglePasswordVisibility()">
+          <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <ion-button (click)="login()" class="btn-login" expand="block" color="primary" shape="round">
+        {{title}}
+      </ion-button>
+      <ion-button routerLink="/auth/login" class="btn-singup" expand="block" fill="clear" shape="round">
+        Iniciar sesion
+      </ion-button>
+    </div>
+  </form>
+</ion-content>

@@ -1,0 +1,43 @@
+.logo{
+  max-height: 14vh !important;
+}
+
+.header-home{
+  display: flex;
+}
+
+.img-logo-container{
+  display: flex;
+  margin-top: 3vh;
+  font-size: 12px;
+  img{
+    margin-right: 4px;
+  }
+}
+.icon{
+  max-height: 18px;
+}
+
+.botones-login{
+  display: flex;
+  justify-content: end;
+  flex-direction: column;
+  align-items: end;
+}
+.auth-btn{
+  width: 50%;
+  max-height: 6vh!important;
+ 
+}
+.descripcion{
+  text-align: center;
+  margin: 15%;
+  margin-top: 0px !important;
+  font-size: 105%;
+}
+.contenido-home{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
