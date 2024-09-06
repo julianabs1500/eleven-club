@@ -5,6 +5,8 @@ import { LoansComponent } from './loans/loans.component';
 import { ChangeDolarsComponent } from './change-dolars/change-dolars.component';
 import { ShippingHistoryComponent } from './shipping-history/shipping-history.component';
 import { LoansHistoryComponent } from './loans-history/loans-history.component';
+import { ChangeDolarsBolivaresComponent } from './change-dolars-bolivares/change-dolars-bolivares.component';
+import { ShippingBolivaresHistoryComponent } from './shipping-bolivares-history/shipping-bolivares-history.component';
 
 const routes: Routes = [
     {
@@ -16,7 +18,15 @@ const routes: Routes = [
         component: ChangeDolarsComponent
     },
     {
+      path: 'cambiodolaresabolivares',
+      component: ChangeDolarsBolivaresComponent
+  },
+    {
       path: 'historialEnvioBolivares',
+      component: ShippingBolivaresHistoryComponent,
+    },
+    {
+      path: 'historialEnvioDolares',
       component: ShippingHistoryComponent,
     },
     {

@@ -1,0 +1,124 @@
+<ion-content>
+  <app-header-login></app-header-login>
+  <p class="title">Cambio de dólares</p>
+
+  <ion-card *ngIf="stepOne;else stepTwo">
+    <ion-card-header>
+      <ion-card-title>Tasa de cambio</ion-card-title>
+
+    </ion-card-header>
+<ion-card-subtitle>Actualizado al día {{exchangeRate }} </ion-card-subtitle>
+    <ion-card-content>
+      <form [formGroup]="sendForm">
+        <div class="container-form">
+          <mat-form-field floatLabel="always">
+            <mat-label>Cantidad en dólares</mat-label>
+            <input matInput formControlName="in" type="number" [value]="sendForm.get('in')?.value | thousandSeparator" (input)="onInputChange($event)">
+          </mat-form-field>
+          <br>
+          <mat-form-field floatLabel="always">
+            <mat-label>Recibe en bolívares</mat-label>
+            <input matInput formControlName="out" type="text" [value]="sendForm.get('out')?.value | thousandSeparator" [disabled]="true">
+          </mat-form-field>
+          <ion-card-subtitle>Valor del envio $3</ion-card-subtitle>
+          <br>
+
+          <ion-button class="btn-login" color="primary" shape="round" (click)="continue()">
+            Continuar
+          </ion-button>
+        </div>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <ng-template #stepTwo >
+  <ion-card class="cardDates">
+    <ion-card-header>
+      <ion-card-title>Datos de quien recibe</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form [formGroup]="sendForm">
+        <div class="container-form">
+          <div class="full-width"> <!-- Contenedor común -->
+            <ion-list>
+              <ion-item>
+                <ion-select
+                  formControlName="destinationBank"
+                  label="Banco destino"
+                  interface="action-sheet"
+                  cancelText="Cancelar"
+                  mode="ios"
+                  justify="space-between"
+                  label-placement="start"
+                  class="mat-mdc-text-field-wrapper"
+                >
+                  <ion-select-option *ngFor="let bank of banks" [value]="bank">{{ bank.name }}</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-list>
+
+            <ion-list>
+              <ion-item>
+                <ion-select
+                  formControlName="accountType"
+                  label="Tipo de cuenta"
+                  interface="action-sheet"
+                  cancelText="Cancelar"
+                  mode="ios"
+                  justify="space-between"
+                  label-placement="start"
+                  class="mat-mdc-text-field-wrapper"
+                >
+                  <ion-select-option value="Ahorros">Ahorros</ion-select-option>
+                  <ion-select-option value="Corriente">Corriente</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-list>
+
+            <br>
+            <mat-form-field floatLabel="always">
+              <mat-label>Numero de cuenta</mat-label>
+              <input matInput formControlName="accountNumber" type="number" [value]="sendForm.get('accountNumber')?.value | thousandSeparator" >
+            </mat-form-field>
+
+            <br>
+            <mat-form-field floatLabel="always">
+              <mat-label>Nombre</mat-label>
+              <input matInput formControlName="accountHolderName" type="text" [value]="sendForm.get('accountHolderName')?.value" >
+            </mat-form-field>
+
+            <br>
+
+            <mat-form-field floatLabel="always">
+              <mat-label>Numero de identificación</mat-label>
+              <input matInput formControlName="identificationNumber" type="number" [value]="sendForm.get('identificationNumber')?.value" >
+            </mat-form-field>
+
+            <br>
+
+            <mat-form-field floatLabel="always">
+              <mat-label>Celular</mat-label>
+              <input matInput formControlName="phoneNumber" type="number" [value]="sendForm.get('phoneNumber')?.value" >
+            </mat-form-field>
+
+            <br>
+
+
+            <div class="button-container">
+              <ion-button class="btn-cancel" color="danger" shape="round" (click)="continue()" >
+                Atras
+              </ion-button>
+              <ion-button class="btn-login" color="primary" shape="round" (click)="onSubmit()">
+                Enviar
+              </ion-button>
+
+            </div>
+
+          </div>
+        </div>
+      </form>
+    </ion-card-content>
+  </ion-card>
+</ng-template>
+</ion-content>

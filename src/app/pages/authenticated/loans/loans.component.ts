@@ -92,16 +92,19 @@ export class LoansComponent implements OnInit ,  OnDestroy{
     this.loadForm.disable();
 
     // Desencriptar y obtener el objeto 'user' del localStorage
-    const userId = this.encriptService.decryptData(localStorage.getItem('userId'));
+    const user = JSON.parse( this.encriptService.decryptData(localStorage.getItem('user')));
+
 
     // Combinar el objeto 'user' con los datos del formulario en un solo objeto
     const data = {
-      userId,
+      user,
       date : new Date(),
       ...formData
     };
-    await this.firestore.addColectionInColection('users', userId , 'historialPrestamos', data)
+
+    this.firestore.addColectionInColection('users', user.userId, 'historialPrestamos', data)
     this.router.navigate(['/authenticated/historialPrestamos'])
+    this.loadForm.reset();
   }
 
   ngOnDestroy() {

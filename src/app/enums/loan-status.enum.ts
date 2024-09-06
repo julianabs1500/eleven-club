@@ -1,5 +1,6 @@
 export enum LoanStatus {
   NotConfirmed = 'No Confirmado',
   PendingPayment = 'Desembolsado y pendiente de Pago',
-  Paid = 'Pagado'
+  Paid = 'Pagado',
+  Denied = 'Denegado'
 }

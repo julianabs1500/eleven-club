@@ -12,6 +12,8 @@ import { ChangeDolarsComponent } from './change-dolars/change-dolars.component';
 import { ThousandSeparatorPipe } from 'src/app/pipes/thousand-separator.pipe';
 import { ShippingHistoryComponent } from './shipping-history/shipping-history.component';
 import { LoansHistoryComponent } from './loans-history/loans-history.component';
+import { ChangeDolarsBolivaresComponent } from './change-dolars-bolivares/change-dolars-bolivares.component';
+import { ShippingBolivaresHistoryComponent } from './shipping-bolivares-history/shipping-bolivares-history.component';
 
 
 
@@ -23,7 +25,9 @@ import { LoansHistoryComponent } from './loans-history/loans-history.component';
     ChangeDolarsComponent,
     ThousandSeparatorPipe,
     ShippingHistoryComponent,
-    LoansHistoryComponent
+    LoansHistoryComponent,
+    ChangeDolarsBolivaresComponent,
+    ShippingBolivaresHistoryComponent
   ],
   imports: [
     CommonModule,

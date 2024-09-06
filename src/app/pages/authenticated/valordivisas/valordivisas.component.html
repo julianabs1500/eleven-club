@@ -2,41 +2,36 @@
   <app-header-login />
   <p class="title">Bienvenido a Eleven Clubi</p>
 
-  <div class="recuadro">
-    <div class="text1">
-       <p>Cambios de</p>
-       <p>dolares a</p>
-       <p>Bolivares</p>
+
+  <ion-card class="recuadro">
+    <div class="text2">
+       <p>Cambio de moneda</p>
     </div>
-    <div class="recuadro-action">
-      <p>1$ = {{exchangeRate}} BS</p>
-      <ion-button [routerLink]="['/authenticated/cambiodolares']"  color="success" class="move-left">
-        Enviar
-      </ion-button>
-    </div>
-  </div>
-  <div class="recuadro">
+
+    <ion-button expand="block" [routerLink]="['/authenticated/cambiodolaresabolivares']" color="success" expand="block"  shape="round">
+      Enviar
+    </ion-button>
+  </ion-card>
+  <ion-card class="recuadro">
     <div class="text2">
        <p>Prestame 10% </p>
     </div>
-    <div class="recuadro-action">
-      <ion-button color="success" [routerLink]="['/authenticated/prestame']" class="move-left">
-        Enviar
-      </ion-button>
-    </div>
-  </div>
+    <ion-button expand="block" [routerLink]="['/authenticated/prestame']" color="success" expand="block"  shape="round">
+      Enviar
+    </ion-button>
+  </ion-card>
 
-  <div class="recuadro">
+  <ion-card class="recuadro">
     <div class="text2">
-       <p>Cambio de </p>
-       <p>dolares</p>
+       <p>Envio de dolares</p>
+
     </div>
-    <div class="recuadro-action">
-      <ion-button [routerLink]="['/authenticated/cambiodolares']" color="success" class="white-text move-left">
-        Enviar
-      </ion-button>
-    </div>
-  </div>
+
+    <ion-button expand="block" [routerLink]="['/authenticated/cambiodolares']" color="success" expand="block"  shape="round">
+      Enviar
+    </ion-button>
+
+  </ion-card>
   <img class="grupo-wsp" src="../../../../assets/img/imagenGrupoWsp.png" alt="">
   <div class="redes">
 

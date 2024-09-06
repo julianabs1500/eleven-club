@@ -11,7 +11,6 @@ import { FirestoreService } from 'src/app/services/firestore.service';
 })
 export class ChangeDolarsComponent implements OnInit,  OnDestroy  {
   sendForm!: FormGroup;
-  exchangeRate: number = 0; // Tasa de cambio fija
   banks: any;
   stepOne:boolean = true
 
@@ -25,7 +24,6 @@ export class ChangeDolarsComponent implements OnInit,  OnDestroy  {
 
 
   ngOnInit() {
-    this.getExchangeRate()
     this.sendForm = this.fb.group({
       in: ['', [Validators.required]],
       out: [{ value: '', disabled: true }, Validators.required],
@@ -36,9 +34,7 @@ export class ChangeDolarsComponent implements OnInit,  OnDestroy  {
       identificationNumber: ['', Validators.required],
       phoneNumber: ['', Validators.required],
       applicationDate :  [{ value: new Date()}, Validators.required],
-      confirmed : [{ value: false }, Validators.required],
-      remitenteId : ['', Validators.required],
-      exchangeRate: [{value: this.exchangeRate,  disabled: true}, Validators.required]
+      confirmed : [false , Validators.required],
     });
 
     this.getBancos()
@@ -54,22 +50,16 @@ export class ChangeDolarsComponent implements OnInit,  OnDestroy  {
         // Calcula y formatea el valor en bolívares
         const numericValueForCalculation = parseFloat(numericValue);
         this.calculateOut(numericValueForCalculation);
+        if (value < 4) {
+          this.sendForm.get('out')?.setValue('');
+        }
       } else {
         this.sendForm.get('out')?.setValue('');
       }
     });
   }
 
-// Luego en getExchangeRate
-getExchangeRate() {
-  this.firestore.getCollection('tasaCambio').subscribe((res: any[]) => {
-    const doc = res.find(item => item['bolivar'] !== undefined);
-    if (doc) {
-      this.exchangeRate = doc['bolivar'];
-      this.cdr.detectChanges();  // Forzar la detección de cambios
-    }
-  });
-}
+
 
   onInputChange(event: any) {
     const inputValue = event.target.value;
@@ -111,9 +101,9 @@ getExchangeRate() {
 
   calculateOut(dollarValue: number) {
     if (!isNaN(dollarValue)) {
-      const bolivarValue = dollarValue * this.exchangeRate;
-      const formattedBolivarValue = this.addThousandSeparator(bolivarValue.toFixed(2).replace('.', '')); // Formatea con separadores de miles
+      const formattedBolivarValue = this.addThousandSeparator( (dollarValue - 3 ).toFixed(0).replace('.', '')); // Formatea con separadores de miles
       this.sendForm.patchValue({ out: formattedBolivarValue }, { emitEvent: false });
+      //this.cdr.detectChanges()
     } else {
       this.sendForm.patchValue({ out: '' });
     }
@@ -125,13 +115,17 @@ getExchangeRate() {
   }
   async onSubmit() {
     this.sendForm.get('out')?.enable();
-    this.sendForm.get('exchangeRate')?.enable();
-    this.sendForm.get('exchangeRate')?.setValue(this.exchangeRate);
-    let remiteteId =  this.encriptService.decryptData(localStorage.getItem('userId'))
-    this.sendForm.get('remitenteId')?.setValue(remiteteId)
+    let remitente =  JSON.parse( this.encriptService.decryptData(localStorage.getItem('user')))
+
     // Habilitar temporalmente el campo 'out'
-     await this.firestore.addColectionInColection('users', remiteteId , 'enviosDolaresABolivares', this.sendForm.value)
-    this.router.navigate(['/authenticated/historialEnvioBolivares'])
+      const formData = this.sendForm.value;
+      const data = {
+        remitente,
+      date : new Date(),
+      ...formData
+    };
+     await this.firestore.addColectionInColection('users', remitente.userId , 'enviosDolares', data)
+    this.router.navigate(['/authenticated/historialEnvioDolares'])
     if (this.sendForm.valid) {
     } else {
       console.log('Formulario inválido');

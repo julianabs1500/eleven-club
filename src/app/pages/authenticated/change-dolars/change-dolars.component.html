@@ -1,11 +1,11 @@
 <ion-content>
   <app-header-login></app-header-login>
-  <p class="title">Cambio de dólares</p>
+  <p class="title">Envio de dólares</p>
 
   <ion-card *ngIf="stepOne;else stepTwo">
     <ion-card-header>
-      <ion-card-title>Tasa de cambio</ion-card-title>
-      <ion-card-subtitle>Actualizado al día {{exchangeRate }} </ion-card-subtitle>
+
+
     </ion-card-header>
 
     <ion-card-content>
@@ -16,13 +16,14 @@
             <input matInput formControlName="in" type="number" [value]="sendForm.get('in')?.value | thousandSeparator" (input)="onInputChange($event)">
           </mat-form-field>
           <br>
-          <mat-form-field floatLabel="always">
-            <mat-label>Recibe en bolívares</mat-label>
+          <mat-form-field floatLabel="always"  >
+            <mat-label>Recibe </mat-label>
             <input matInput formControlName="out" type="text" [value]="sendForm.get('out')?.value | thousandSeparator" [disabled]="true">
           </mat-form-field>
+          <ion-card-subtitle>Valor del envio $3</ion-card-subtitle>
           <br>
 
-          <ion-button class="btn-login" color="primary" shape="round" (click)="continue()">
+          <ion-button  class="btn-login" color="primary" shape="round" (click)="continue()" >
             Continuar
           </ion-button>
         </div>

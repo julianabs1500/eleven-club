@@ -1,15 +1,15 @@
 <ion-content>
   <app-header-login></app-header-login>
-  <p class="title">Historial de envio Bolivares</p>
+  <p class="title">Historial de envio de dolares</p>
 
   <ion-card *ngFor="let envio of envios" [ngClass]="{'card-success': envio.confirmed.value, 'card-default': !envio.confirmed.value}">
     <ion-card-header>
-      <ion-card-title *ngIf="!envio.confirmed.value;else enviado">Comprobante de solicitud de envio</ion-card-title>
+      <ion-card-title *ngIf="!envio.confirmed;else enviado">Comprobante de solicitud de envio</ion-card-title>
       <ng-template #enviado>
         <ion-card-title >Comprobante de envio</ion-card-title>   </ng-template>
-      <ion-card-subtitle class="noConfirmed" *ngIf="!envio.confirmed.value; else confirmado">Sin confirmar</ion-card-subtitle>
+      <ion-card-subtitle class="confirmed" *ngIf="envio.confirmed; else confirmado">Confirmado</ion-card-subtitle>
       <ng-template #confirmado>
-        <ion-card-subtitle class="confirmed">Confirmado</ion-card-subtitle>
+        <ion-card-subtitle class="noConfirmed"> Sin confirmar</ion-card-subtitle>
       </ng-template>
     </ion-card-header>
 

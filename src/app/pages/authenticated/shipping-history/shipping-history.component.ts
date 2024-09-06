@@ -14,13 +14,13 @@ export class ShippingHistoryComponent  implements OnInit {
   constructor(private firestore : FirestoreService, private cdr: ChangeDetectorRef, private encriptService: EncriptService) { }
 
   ngOnInit() {
-    this.getEnviosDolaresABolivares()
+    this.getenviosDolares()
   }
 
-  async getEnviosDolaresABolivares() {
+  async getenviosDolares() {
 
    let remitenteId = await this.encriptService.decryptData(localStorage.getItem('userId'));
-    this.firestore.getSubcolection('users', remitenteId, 'enviosDolaresABolivares')
+    this.firestore.getSubcolection('users', remitenteId, 'enviosDolares')
       .subscribe((res: any) => {
         this.envios = res.map((doc: any) => {
           const envioData = { id: doc.payload.doc.id, ...doc.payload.doc.data() };
