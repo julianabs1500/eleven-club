@@ -29,7 +29,6 @@ export class SingupComponent implements OnInit {
     this.selectedCountry = this.route.snapshot.paramMap.get('pais') || '';
 
     this.loginForm = this.fb.group({
-      username: ['', Validators.required],
       fullName: ['', Validators.required],
       idNumber: ['', Validators.required],
       phone: ['', Validators.required],
@@ -37,6 +36,7 @@ export class SingupComponent implements OnInit {
       workplace: [''],
       recommender: [''],
       password: ['', Validators.required],
+      dateRegister : new Date(),
       photoURL: ['']
     });
   }

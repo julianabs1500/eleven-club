@@ -22,10 +22,15 @@ const routes: Routes = [
     canActivate: [AuthGuard] // Protege esta ruta
   },
   {
-    path: '**',
-    redirectTo: 'home',
-    pathMatch: 'full'
+    path: 'politica-privacidad',
+    loadChildren: () => import('./pages/politica-privacidad/politica-privacidad.module').then( m => m.PoliticaPrivacidadPageModule)
   },
+  {
+    path: '**',
+    redirectTo: '/',
+
+  },
+
 ];
 
 @NgModule({

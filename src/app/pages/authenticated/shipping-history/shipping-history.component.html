@@ -25,7 +25,7 @@
       <ion-card-subtitle>Recibe en bolivares : ${{envio.out}} </ion-card-subtitle>
       <ion-card-subtitle>Numero de contacto : {{envio.phoneNumber}} </ion-card-subtitle>
       <br>
-      <ion-button *ngIf="!envio.confirmed.value" expand="block" shape="round">
+      <ion-button routerLink="/authenticated/informacionDePago" *ngIf="!envio.confirmed.value" expand="block" shape="round">
         Pagar
       </ion-button>
     </ion-card-content>

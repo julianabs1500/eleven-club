@@ -17,14 +17,18 @@ import { AngularFireStorageModule } from '@angular/fire/compat/storage';
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ComponentsModule } from './components/components.module';
+import { PoliticaPrivacidadPageModule } from './pages/politica-privacidad/politica-privacidad.module';
 @NgModule({
-  declarations: [AppComponent,],
+  declarations: [AppComponent,
+
+  ],
   imports: [BrowserModule,
      IonicModule.forRoot(),
      AppRoutingModule,
      AngularFireModule.initializeApp(environment.firebaseConfig),
       AuthModule,
       ComponentsModule,
+      PoliticaPrivacidadPageModule,
       BrowserAnimationsModule,
       MaterialsModule],
   providers: [{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy }, provideAnimationsAsync()],

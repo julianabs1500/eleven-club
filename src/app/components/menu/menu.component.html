@@ -1,12 +1,18 @@
-<ion-menu *ngIf="isLoggedIn" side="end" content-id="main-content" menuId="first" contentId="main-content">
-  <ion-content class="ion-padding">
+<ion-menu  side="end" content-id="main-content" menuId="first" contentId="main-content">
+  <ion-content *ngIf="isLoggedIn" class="ion-padding">
  <ion-img (click)="goHome()" src="../assets/img/logo.png"></ion-img>
  <ion-list>
   <ion-item>
     <ion-label (click)="goHome()">Inicio</ion-label>
   </ion-item>
   <ion-item>
-    <ion-label (click)="goShipigHistory()">Historial de envios</ion-label>
+    <ion-label (click)="goShipigHistoryBolivares()">Historial de envios Bolivares</ion-label>
+  </ion-item>
+  <ion-item>
+    <ion-label (click)="goShipigHistoryPesosColombianos()">Historial de envios Pesos</ion-label>
+  </ion-item>
+  <ion-item>
+    <ion-label (click)="goShipigHistory()">Historial de envios Dolares</ion-label>
   </ion-item>
   <ion-item>
     <ion-label (click)="goLoansHistory()">Historial de prestamos</ion-label>

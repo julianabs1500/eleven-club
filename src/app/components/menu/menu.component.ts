@@ -33,16 +33,30 @@ export class MenuComponent  implements OnInit {
     this.router.navigate(['authenticated/historialPrestamos'])
     this.closeMenu()
   }
+  goLoansHistoryBolivares(){
+    this.router.navigate(['authenticated/historialPrestamos'])
+    this.closeMenu()
+  }
   goShipigHistory(){
+    this.router.navigate(['authenticated/historialEnvioDolares'])
+    this.closeMenu()
+  }
+  goShipigHistoryBolivares(){
     this.router.navigate(['authenticated/historialEnvioBolivares'])
+    this.closeMenu()
+  }
+
+  goShipigHistoryPesosColombianos(){
+    this.router.navigate(['authenticated/historialEnvioPesosColombianos'])
     this.closeMenu()
   }
 
   logout() {
     this.afAuth.signOut().then(() => {
       localStorage.clear(); // Limpia el almacenamiento local
-      this.router.navigate(['home']); // Redirige a la página de inicio
+       // Redirige a la página de inicio
       this.closeMenu(); // Cierra el menú
+      this.router.navigate(['home']);
     }).catch((error) => {
       console.error('Error al cerrar sesión:', error); // Manejo de errores
     });
